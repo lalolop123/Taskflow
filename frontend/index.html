@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow v1</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>TaskFlow v1</h1>
+    <p>Demostración de consumo de API REST con formularios</p>
+  </header>
+
+  <main>
+    <!-- Formulario para crear proyectos -->
+    <section id="create-section">
+      <h2>Crear Nuevo Proyecto</h2>
+      <form id="create-project-form">
+        <input type="text" id="project-name" placeholder="Nombre del proyecto" required />
+        <input type="text" id="project-description" placeholder="Descripción" />
+        <input type="number" id="project-owner" placeholder="Owner ID (usuario - opcional)" value="1" />
+        <select id="project-status">
+          <option value="Active">Active</option>
+          <option value="Completed">Completed</option>
+          <option value="On Hold">On Hold</option>
+        </select>
+        <input type="date" id="project-start" />
+        <input type="date" id="project-end" />
+        <button type="submit">Crear Proyecto</button>
+      </form>
+      <div id="create-message"></div>
+    </section>
+
+    <!-- Lista de proyectos -->
+    <section id="projects-section">
+      <h2>Proyectos Existentes</h2>
+      <button id="refresh-btn">Refrescar Lista</button>
+      <div id="project-list"></div>
+    </section>
+
+    <!-- Formulario para actualizar proyecto -->
+    <section id="update-section" style="display: none;">
+      <h2>Actualizar Proyecto</h2>
+      <form id="update-project-form">
+        <input type="hidden" id="update-project-id" />
+        <input type="text" id="update-project-name" placeholder="Nombre del proyecto" required />
+        <input type="text" id="update-project-description" placeholder="Descripción" />
+        <select id="update-project-status">
+          <option value="Active">Active</option>
+          <option value="Completed">Completed</option>
+          <option value="On Hold">On Hold</option>
+        </select>
+        <input type="date" id="update-project-start" />
+        <input type="date" id="update-project-end" />
+        <button type="submit">Guardar Cambios</button>
+        <button type="button" id="cancel-update-btn">Cancelar</button>
+      </form>
+      <div id="update-message"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>REST API: http://localhost:4000/api | ORM: Sequelize</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
