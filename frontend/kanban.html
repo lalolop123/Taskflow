@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero Kanban - TaskFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/kanban.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Header Dashboard -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1>📊 TaskFlow</h1>
+        <p>Sistema de Gestión de Proyectos</p>
+      </div>
+      <div class="user-section">
+        <div class="user-info">
+          <div class="user-name" id="user-name">Usuario</div>
+          <div class="user-role" id="user-email">email@example.com</div>
+        </div>
+        <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación -->
+  <nav class="dashboard-nav">
+    <div class="nav-content">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="projects.html" class="nav-link">Proyectos</a>
+      <a href="tasks.html" class="nav-link">Tareas</a>
+      <a href="kanban.html" class="nav-link active">Kanban</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="dashboard-container">
+    <!-- Header del Kanban -->
+    <div class="kanban-header">
+      <h2 class="section-title">📋 Tablero Kanban</h2>
+      <div class="kanban-filters">
+        <select id="filter-project" onchange="loadKanbanTasks()">
+          <option value="">Todos los proyectos</option>
+        </select>
+        <button onclick="loadKanbanTasks()" class="btn-secondary">🔄 Actualizar</button>
+      </div>
+    </div>
+
+    <!-- Tablero Kanban -->
+    <div class="kanban-board">
+      <!-- Columna TO DO -->
+      <div class="kanban-column" data-status="To Do">
+        <div class="column-header todo-header">
+          <h3>📋 Por Hacer</h3>
+          <span class="task-count" id="count-todo">0</span>
+        </div>
+        <div class="column-content" id="column-todo"
+             ondrop="drop(event)"
+             ondragover="allowDrop(event)"
+             ondragleave="dragLeave(event)"
+             ondragenter="dragEnter(event)">
+          <div class="loading">Cargando tareas...</div>
+        </div>
+      </div>
+
+      <!-- Columna IN PROGRESS -->
+      <div class="kanban-column" data-status="In Progress">
+        <div class="column-header progress-header">
+          <h3>⚡ En Progreso</h3>
+          <span class="task-count" id="count-progress">0</span>
+        </div>
+        <div class="column-content" id="column-progress"
+             ondrop="drop(event)"
+             ondragover="allowDrop(event)"
+             ondragleave="dragLeave(event)"
+             ondragenter="dragEnter(event)">
+          <div class="loading">Cargando tareas...</div>
+        </div>
+      </div>
+
+      <!-- Columna DONE -->
+      <div class="kanban-column" data-status="Done">
+        <div class="column-header done-header">
+          <h3>✅ Completado</h3>
+          <span class="task-count" id="count-done">0</span>
+        </div>
+        <div class="column-content" id="column-done"
+             ondrop="drop(event)"
+             ondragover="allowDrop(event)"
+             ondragleave="dragLeave(event)"
+             ondragenter="dragEnter(event)">
+          <div class="loading">Cargando tareas...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón flotante para crear tarea -->
+    <a href="tasks.html" class="fab" title="Crear nueva tarea">
+      ➕
+    </a>
+  </main>
+
+  <script src="js/ui.js"></script>
+  <script src="js/kanban.js"></script>
+</body>
+</html>

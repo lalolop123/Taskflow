@@ -3,67 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskFlow v1</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta name="description" content="TaskFlow - Sistema de gestión de proyectos y tareas colaborativo. Organiza tu equipo y mantén todo bajo control.">
+  <meta name="author" content="TaskFlow Team">
+  <title>TaskFlow - Gestión de Proyectos y Tareas</title>
+  <link rel="stylesheet" href="css/landing.css" />
 </head>
 <body>
-  <header>
-    <h1>TaskFlow v1</h1>
-    <p>Demostración de consumo de API REST con formularios</p>
-  </header>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>📊 TaskFlow</h1>
+      <p class="subtitle">Gestión de Proyectos y Tareas Simplificada</p>
+      <p class="description">
+        La herramienta completa para organizar proyectos, gestionar tareas y colaborar con tu equipo de manera eficiente. Todo en un solo lugar.
+      </p>
 
-  <main>
-    <!-- Formulario para crear proyectos -->
-    <section id="create-section">
-      <h2>Crear Nuevo Proyecto</h2>
-      <form id="create-project-form">
-        <input type="text" id="project-name" placeholder="Nombre del proyecto" required />
-        <input type="text" id="project-description" placeholder="Descripción" />
-        <input type="number" id="project-owner" placeholder="Owner ID (usuario - opcional)" value="1" />
-        <select id="project-status">
-          <option value="Active">Active</option>
-          <option value="Completed">Completed</option>
-          <option value="On Hold">On Hold</option>
-        </select>
-        <input type="date" id="project-start" />
-        <input type="date" id="project-end" />
-        <button type="submit">Crear Proyecto</button>
-      </form>
-      <div id="create-message"></div>
-    </section>
+      <div class="btn-group">
+        <a href="login.html" class="btn btn-primary">Iniciar Sesión</a>
+        <a href="register.html" class="btn btn-secondary">Registrarse Gratis</a>
+      </div>
+    </div>
 
-    <!-- Lista de proyectos -->
-    <section id="projects-section">
-      <h2>Proyectos Existentes</h2>
-      <button id="refresh-btn">Refrescar Lista</button>
-      <div id="project-list"></div>
-    </section>
+    <div class="scroll-indicator"></div>
+  </section>
 
-    <!-- Formulario para actualizar proyecto -->
-    <section id="update-section" style="display: none;">
-      <h2>Actualizar Proyecto</h2>
-      <form id="update-project-form">
-        <input type="hidden" id="update-project-id" />
-        <input type="text" id="update-project-name" placeholder="Nombre del proyecto" required />
-        <input type="text" id="update-project-description" placeholder="Descripción" />
-        <select id="update-project-status">
-          <option value="Active">Active</option>
-          <option value="Completed">Completed</option>
-          <option value="On Hold">On Hold</option>
-        </select>
-        <input type="date" id="update-project-start" />
-        <input type="date" id="update-project-end" />
-        <button type="submit">Guardar Cambios</button>
-        <button type="button" id="cancel-update-btn">Cancelar</button>
-      </form>
-      <div id="update-message"></div>
-    </section>
-  </main>
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-container">
+      <h2 class="section-title">Características Principales</h2>
+      <p class="section-subtitle">Todo lo que necesitas para gestionar tus proyectos</p>
 
-  <footer>
-    <p>REST API: http://localhost:4000/api | ORM: Sequelize</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <h3>Gestión de Proyectos</h3>
+          <p>Organiza tus proyectos fácilmente. Crea, edita y administra proyectos con estado, fechas y descripciones completas.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">✅</span>
+          <h3>Control de Tareas</h3>
+          <p>Asigna y da seguimiento a tareas con prioridades, estados y fechas límite. Mantén a tu equipo enfocado.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📈</span>
+          <h3>Dashboard Visual</h3>
+          <p>Visualiza estadísticas en tiempo real con gráficos interactivos. Toma decisiones basadas en datos.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3>Tablero Kanban</h3>
+          <p>Visualiza el progreso de tu equipo con drag & drop. Mueve tareas entre columnas de forma intuitiva.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p>Seguro</p>
+      </div>
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Disponibilidad</p>
+      </div>
+      <div class="stat-item">
+        <h3>∞</h3>
+        <p>Proyectos</p>
+      </div>
+      <div class="stat-item">
+        <h3>Fast</h3>
+        <p>Rendimiento</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <h2>¿Listo para empezar?</h2>
+      <p>Únete a TaskFlow hoy y lleva la gestión de tus proyectos al siguiente nivel.</p>
+      <div class="btn-group">
+        <a href="register.html" class="btn btn-primary">Crear Cuenta Gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <p>TaskFlow v1.0 - Sistema de Gestión de Proyectos</p>
+    <p>Autenticación JWT | REST API | ORM Sequelize</p>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script>
+    // Si el usuario ya está autenticado, redirigir al dashboard
+    window.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('token');
+      if (token) {
+        window.location.href = 'dashboard.html';
+      }
+    });
+
+    // Smooth scroll para indicador
+    document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+      document.querySelector('.features-section')?.scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  </script>
 </body>
 </html>

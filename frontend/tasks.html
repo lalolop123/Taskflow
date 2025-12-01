@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareas - TaskFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Header Dashboard -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1>📊 TaskFlow</h1>
+        <p>Sistema de Gestión de Proyectos</p>
+      </div>
+      <div class="user-section">
+        <div class="user-info">
+          <div class="user-name" id="user-name">Usuario</div>
+          <div class="user-role" id="user-email">email@example.com</div>
+        </div>
+        <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación -->
+  <nav class="dashboard-nav">
+    <div class="nav-content">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="projects.html" class="nav-link">Proyectos</a>
+      <a href="tasks.html" class="nav-link active">Tareas</a>
+      <a href="kanban.html" class="nav-link">Kanban</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="dashboard-container">
+    <!-- Mensaje de respuesta -->
+    <div id="message" class="message"></div>
+
+    <!-- Formulario Crear Tarea -->
+    <section class="dashboard-section">
+      <h2 class="section-title">Crear Nueva Tarea</h2>
+      <form id="create-task-form" class="task-form">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="task-title">Título de la Tarea *</label>
+            <input type="text" id="task-title" placeholder="Ej: Diseñar interfaz de usuario" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="task-description">Descripción</label>
+            <textarea id="task-description" placeholder="Describe los detalles de la tarea..." rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="task-project">Proyecto *</label>
+            <select id="task-project" required>
+              <option value="">Seleccionar Proyecto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-priority">Prioridad</label>
+            <select id="task-priority">
+              <option value="Low">Baja</option>
+              <option value="Medium" selected>Media</option>
+              <option value="High">Alta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-status">Estado</label>
+            <select id="task-status">
+              <option value="To Do" selected>Por Hacer</option>
+              <option value="In Progress">En Progreso</option>
+              <option value="Done">Completada</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-due-date">Fecha Límite</label>
+            <input type="date" id="task-due-date">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Crear Tarea</button>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="dashboard-section">
+      <h2 class="section-title">Filtrar Tareas</h2>
+      <div class="filters">
+        <select id="filter-project">
+          <option value="">Todos los proyectos</option>
+        </select>
+        <select id="filter-status">
+          <option value="">Todos los estados</option>
+          <option value="To Do">Por Hacer</option>
+          <option value="In Progress">En Progreso</option>
+          <option value="Done">Completada</option>
+        </select>
+        <select id="filter-priority">
+          <option value="">Todas las prioridades</option>
+          <option value="Low">Baja</option>
+          <option value="Medium">Media</option>
+          <option value="High">Alta</option>
+        </select>
+        <button class="btn-secondary" onclick="applyFilters()">Aplicar Filtros</button>
+        <button class="btn-cancel" onclick="clearFilters()">Limpiar</button>
+      </div>
+    </section>
+
+    <!-- Lista de Tareas -->
+    <section class="dashboard-section">
+      <div class="section-header">
+        <h2 class="section-title">Mis Tareas</h2>
+        <button class="btn-secondary" onclick="location.reload()">Refrescar</button>
+      </div>
+      <div id="tasks-list" class="tasks-list">
+        <div class="loading">Cargando tareas...</div>
+      </div>
+    </section>
+
+    <!-- Modal de Edición -->
+    <div id="edit-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <h2>Editar Tarea</h2>
+        <form id="edit-task-form">
+          <input type="hidden" id="edit-task-id">
+
+          <div class="form-group">
+            <label for="edit-task-title">Título *</label>
+            <input type="text" id="edit-task-title" required>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-task-description">Descripción</label>
+            <textarea id="edit-task-description" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-task-project">Proyecto *</label>
+            <select id="edit-task-project" required>
+              <option value="">Seleccionar Proyecto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-task-priority">Prioridad</label>
+            <select id="edit-task-priority">
+              <option value="Low">Baja</option>
+              <option value="Medium">Media</option>
+              <option value="High">Alta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-task-status">Estado</label>
+            <select id="edit-task-status">
+              <option value="To Do">Por Hacer</option>
+              <option value="In Progress">En Progreso</option>
+              <option value="Done">Completada</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-task-due-date">Fecha Límite</label>
+            <input type="date" id="edit-task-due-date">
+          </div>
+
+          <div class="modal-buttons">
+            <button type="submit" class="btn-primary">Guardar Cambios</button>
+            <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/ui.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

@@ -1,21 +1,41 @@
 const express = require("express");
 const router = express.Router();
 const Project = require("../models/Project");
+const authMiddleware = require("../middleware/auth");
 
-// Obtener todos los proyectos
+// Proteger todas las rutas con autenticación
+router.use(authMiddleware);
+
+// Obtener todos los proyectos del usuario autenticado
 router.get("/", async (req, res) => {
   try {
-    const projects = await Project.findAll();
+    const limit = req.query.limit ? parseInt(req.query.limit) : null;
+
+    const queryOptions = {
+      where: { owner_id: req.user.user_id },
+      order: [['created_at', 'DESC']]
+    };
+
+    if (limit) {
+      queryOptions.limit = limit;
+    }
+
+    const projects = await Project.findAll(queryOptions);
     res.json(projects);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Obtener un proyecto por ID
+// Obtener un proyecto por ID (solo si pertenece al usuario)
 router.get("/:id", async (req, res) => {
   try {
-    const project = await Project.findByPk(req.params.id);
+    const project = await Project.findOne({
+      where: {
+        project_id: req.params.id,
+        owner_id: req.user.user_id
+      }
+    });
     if (!project) {
       return res.status(404).json({ message: "Proyecto no encontrado" });
     }
@@ -25,32 +45,38 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Crear nuevo proyecto
+// Crear nuevo proyecto (automáticamente asignado al usuario autenticado)
 router.post("/", async (req, res) => {
   try {
-    const { project_name, description, owner_id, status, start_date, end_date } = req.body;
+    const { project_name, description, status, start_date, end_date } = req.body;
     const project = await Project.create({
       project_name,
       description,
-      owner_id,
+      owner_id: req.user.user_id, // Usar el user_id del token
       status: status || 'Active',
       start_date,
       end_date
     });
     res.status(201).json({
       message: "Proyecto creado correctamente",
-      project_id: project.project_id
+      project_id: project.project_id,
+      project
     });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Actualizar proyecto
+// Actualizar proyecto (solo si pertenece al usuario)
 router.put("/:id", async (req, res) => {
   try {
     const { project_name, description, status, start_date, end_date } = req.body;
-    const project = await Project.findByPk(req.params.id);
+    const project = await Project.findOne({
+      where: {
+        project_id: req.params.id,
+        owner_id: req.user.user_id
+      }
+    });
     if (!project) {
       return res.status(404).json({ message: "Proyecto no encontrado" });
     }
@@ -61,16 +87,21 @@ router.put("/:id", async (req, res) => {
       start_date,
       end_date
     });
-    res.json({ message: "Proyecto actualizado correctamente" });
+    res.json({ message: "Proyecto actualizado correctamente", project });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Eliminar proyecto
+// Eliminar proyecto (solo si pertenece al usuario)
 router.delete("/:id", async (req, res) => {
   try {
-    const project = await Project.findByPk(req.params.id);
+    const project = await Project.findOne({
+      where: {
+        project_id: req.params.id,
+        owner_id: req.user.user_id
+      }
+    });
     if (!project) {
       return res.status(404).json({ message: "Proyecto no encontrado" });
     }
